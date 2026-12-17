@@ -1,0 +1,17 @@
+{
+  "name": "shopify-ai-product-faq-writer",
+  "version": "1.0.0",
+  "description": "Find Shopify products with no product FAQ, have Claude draft questions and answers from the product facts only, review them in a CSV, publish approved rows to a metafield, and render them with an accessible Liquid snippet.",
+  "main": "src/index.js",
+  "bin": { "spfaq": "bin/spfaq.js" },
+  "files": ["src", "bin", "snippets", "examples", "README.md", "LICENSE"],
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node --test" },
+  "keywords": ["shopify", "faq", "product-faq", "claude", "anthropic", "ai", "metafields", "shopify-liquid", "shopify-admin-api"],
+  "license": "MIT",
+  "author": "Ecom Swift LLC",
+  "homepage": "https://github.com/EcomswiftLLC/shopify-ai-product-faq-writer",
+  "repository": { "type": "git", "url": "git+https://github.com/EcomswiftLLC/shopify-ai-product-faq-writer.git" },
+  "bugs": { "url": "https://github.com/EcomswiftLLC/shopify-ai-product-faq-writer/issues" },
+  "dependencies": { "@anthropic-ai/sdk": "^1.8.0" }
+}

@@ -1,0 +1,15 @@
+approve,product_id,product_title,issues,faqs,notes,current_faq_json,source_hash
+,gid://shopify/Product/1,Canvas Tote Bag,missing,"Q: What is the tote bag made of?
+A: It is made of cotton canvas.
+
+Q: Does the tote bag have a pocket?
+A: Yes, there is an inner pocket.
+
+Q: Which colors does it come in?
+A: It comes in Natural and Black.",,,h6e5697a8060e436a
+,gid://shopify/Product/2,Linen Market Bag,missing,"Q: Is the market bag waterproof?
+A: Yes, it is waterproof and holds up to 20 kg.
+
+Q: What is the market bag made of?
+A: It is made of linen.",check: numbers not in the product facts: 20; claims not in the product facts: waterproof,,hbc17b365777f5960
+,gid://shopify/Product/3,Mystery Item,missing,,"not enough facts: material, size and intended use",,h06042461dea1225b

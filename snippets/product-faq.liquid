@@ -1,0 +1,108 @@
+{% doc %}
+  Renders the product FAQ stored by spfaq in the product metafield custom.faq as an
+  accessible accordion built on native <details> and <summary> elements, so it works
+  without JavaScript. Renders nothing when the product has no FAQ.
+
+  @param {object} product - The product whose custom.faq metafield is shown
+  @param {string} heading - Heading text, passed through the theme's translations
+  @param {boolean} [schema] - Also output FAQPage JSON-LD. Default false
+
+  @example
+  {% assign faq_heading = 'products.faq.heading' | t %}
+  {% render 'product-faq', product: product, heading: faq_heading %}
+{% enddoc %}
+
+{%- liquid
+  assign faq_items = product.metafields.custom.faq.value
+  assign faq_count = faq_items | size
+-%}
+
+{%- if faq_count > 0 and heading != blank -%}
+  <section class="product-faq" aria-labelledby="ProductFaq-{{ product.id }}">
+    <h2 class="product-faq__heading" id="ProductFaq-{{ product.id }}">{{ heading }}</h2>
+
+    {%- for item in faq_items limit: 10 -%}
+      {%- if item.question != blank and item.answer != blank -%}
+        <details class="product-faq__item">
+          <summary class="product-faq__question">{{ item.question | escape }}</summary>
+          <div class="product-faq__answer">
+            <p>{{ item.answer | escape }}</p>
+          </div>
+        </details>
+      {%- endif -%}
+    {%- endfor -%}
+  </section>
+
+  {%- if schema -%}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {%- assign separator = '' -%}
+          {%- for item in faq_items limit: 10 -%}
+            {%- if item.question != blank and item.answer != blank -%}
+              {{ separator }}{
+                "@type": "Question",
+                "name": {{ item.question | json }},
+                "acceptedAnswer": { "@type": "Answer", "text": {{ item.answer | json }} }
+              }
+              {%- assign separator = ',' -%}
+            {%- endif -%}
+          {%- endfor -%}
+        ]
+      }
+    </script>
+  {%- endif -%}
+{%- endif -%}
+
+{% stylesheet %}
+  .product-faq {
+    margin-block: 2rem;
+  }
+
+  .product-faq__heading {
+    margin-block-end: 1rem;
+  }
+
+  .product-faq__item {
+    border-block-end: 1px solid rgb(0 0 0 / 15%);
+  }
+
+  .product-faq__question {
+    cursor: pointer;
+    font-weight: 600;
+    padding-block: 1rem;
+    padding-inline-end: 2rem;
+    position: relative;
+    list-style: none;
+  }
+
+  .product-faq__question::-webkit-details-marker {
+    display: none;
+  }
+
+  .product-faq__question::after {
+    content: '+';
+    inset-block-start: 1rem;
+    inset-inline-end: 0.25rem;
+    position: absolute;
+  }
+
+  .product-faq__item[open] > .product-faq__question::after {
+    content: '\2212';
+  }
+
+  .product-faq__question:focus-visible {
+    outline: 2px solid currentcolor;
+    outline-offset: 2px;
+  }
+
+  .product-faq__answer {
+    padding-block-end: 1rem;
+  }
+
+  .product-faq__answer > :first-child {
+    margin-block-start: 0;
+  }
+{% endstylesheet %}
